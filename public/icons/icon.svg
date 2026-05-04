@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="80" fill="#0a0e1a"/>
+  <rect x="50" y="50" width="412" height="412" rx="60" fill="#111827"/>
+  <!-- Chart bars -->
+  <rect x="100" y="280" width="60" height="160" rx="8" fill="#3b82f6" opacity="0.7"/>
+  <rect x="186" y="200" width="60" height="240" rx="8" fill="#3b82f6" opacity="0.85"/>
+  <rect x="272" y="140" width="60" height="300" rx="8" fill="#3b82f6"/>
+  <rect x="358" y="180" width="60" height="260" rx="8" fill="#10b981"/>
+  <!-- Trend line -->
+  <polyline points="130,270 216,190 302,130 388,170" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dots on line -->
+  <circle cx="130" cy="270" r="10" fill="#10b981"/>
+  <circle cx="216" cy="190" r="10" fill="#10b981"/>
+  <circle cx="302" cy="130" r="10" fill="#10b981"/>
+  <circle cx="388" cy="170" r="10" fill="#10b981"/>
+  <!-- US text -->
+  <text x="256" y="490" font-family="Arial" font-size="32" font-weight="bold" fill="#3b82f6" text-anchor="middle" opacity="0">US</text>
+</svg>
