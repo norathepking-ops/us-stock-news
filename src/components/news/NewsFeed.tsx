@@ -45,11 +45,10 @@ export function NewsFeed({ news, isLoading, isFetching, error, onRefresh, compac
       {error && (
         <div style={{
           background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.3)',
-          borderRadius: 10, padding: 16, color: '#ef4444', fontSize: 14,
+          borderRadius: 10, padding: 16, color: '#ef4444', fontSize: 13,
         }}>
-          {(error as Error).message?.includes('401') || (error as Error).message?.includes('403')
-            ? 'Invalid API key. Please check your VITE_FINNHUB_API_KEY in the .env file.'
-            : `Error loading news: ${(error as Error).message}`}
+          <div style={{ fontWeight: 700, marginBottom: 4 }}>Error loading news</div>
+          <div style={{ color: '#fca5a5', wordBreak: 'break-all' }}>{(error as Error).message}</div>
         </div>
       )}
 
