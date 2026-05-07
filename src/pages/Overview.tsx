@@ -17,13 +17,13 @@ function ApiKeyWarning() {
           Finnhub API Key Required
         </div>
         <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>
-          1. ไปที่{' '}
+          1. Go to{' '}
           <a href="https://finnhub.io" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>
             finnhub.io
           </a>{' '}
-          → คลิก <strong style={{ color: 'var(--text)' }}>Get free API key</strong> (ฟรี ไม่ต้องใช้บัตรเครดิต)<br />
-          2. Copy API key<br />
-          3. เปิดไฟล์ <code style={{ background: 'var(--border)', padding: '1px 5px', borderRadius: 4, fontSize: 12 }}>.env</code> และใส่:
+          → click <strong style={{ color: 'var(--text)' }}>Get free API key</strong> (free, no credit card required)<br />
+          2. Copy your API key<br />
+          3. Open the <code style={{ background: 'var(--border)', padding: '1px 5px', borderRadius: 4, fontSize: 12 }}>.env</code> file and add:
           <pre style={{
             background: 'var(--bg-card)', border: '1px solid var(--border)',
             borderRadius: 8, padding: '10px 14px', fontSize: 12,
@@ -31,7 +31,7 @@ function ApiKeyWarning() {
           }}>
 {`VITE_FINNHUB_API_KEY=your_api_key_here`}
           </pre>
-          4. รีสตาร์ท dev server: <code style={{ background: 'var(--border)', padding: '1px 5px', borderRadius: 4, fontSize: 12 }}>npm run dev</code>
+          4. Restart the dev server: <code style={{ background: 'var(--border)', padding: '1px 5px', borderRadius: 4, fontSize: 12 }}>npm run dev</code>
         </div>
       </div>
     </div>
@@ -48,7 +48,7 @@ export function Overview() {
           US Market Overview
         </h1>
         <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--muted)' }}>
-          Real-time news from US stock markets · Auto-updates every 5 min
+          Real-time news from US stock markets · Auto-refreshes every 5 min
         </p>
       </div>
 

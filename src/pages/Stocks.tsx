@@ -17,7 +17,7 @@ export function Stocks() {
             Important Stocks
           </h1>
           <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--muted)' }}>
-            {STOCKS.length} หุ้นสำคัญ · กดเพื่อดูข่าวรายตัว
+            {STOCKS.length} stocks · Tap to view individual news
           </p>
         </div>
         <button

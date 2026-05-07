@@ -22,7 +22,7 @@ export function Search() {
           Search Stock News
         </h1>
         <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--muted)' }}>
-          พิมพ์ ticker ใดก็ได้ เช่น AAPL, TSLA, NVDA
+          Enter any ticker symbol, e.g. AAPL, TSLA, NVDA
         </p>
         <SearchBar
           standalone
@@ -67,7 +67,7 @@ export function Search() {
         }}>
           <div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div>
           <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>Search for any stock</div>
-          <div style={{ fontSize: 13 }}>พิมพ์ ticker symbol เช่น AAPL, TSLA, NVDA, SPY</div>
+          <div style={{ fontSize: 13 }}>Enter a ticker symbol — e.g. AAPL, TSLA, NVDA, SPY</div>
         </div>
       )}
     </div>

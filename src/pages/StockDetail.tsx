@@ -58,7 +58,7 @@ export function StockDetail() {
           )}
         </div>
 
-        {extHours && (
+        {extHours && (extHours.marketState === 'PRE' || extHours.marketState === 'PREPRE' || extHours.marketState === 'POST' || extHours.marketState === 'POSTPOST') && (
           <div style={{ width: '100%' }}>
             <ExtendedHoursBox data={extHours} />
           </div>
