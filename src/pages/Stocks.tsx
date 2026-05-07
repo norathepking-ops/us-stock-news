@@ -1,11 +1,13 @@
 import { StockGrid } from '../components/stocks/StockGrid'
 import { useMultipleQuotes } from '../hooks/useStockQuote'
+import { useMultipleExtendedHours } from '../hooks/useExtendedHours'
 import { STOCKS } from '../constants/stocks'
 import { RefreshCw } from 'lucide-react'
 
 export function Stocks() {
   const symbols = STOCKS.map(s => s.symbol)
   const { data: quotes, isFetching, refetch } = useMultipleQuotes(symbols)
+  const { data: extHours } = useMultipleExtendedHours(symbols)
 
   return (
     <div>
@@ -30,7 +32,7 @@ export function Stocks() {
           <span style={{ fontSize: 12, color: 'var(--muted)' }}>Refresh</span>
         </button>
       </div>
-      <StockGrid quotes={quotes} />
+      <StockGrid quotes={quotes} extHours={extHours} />
     </div>
   )
 }

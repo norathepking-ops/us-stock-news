@@ -30,3 +30,18 @@ export interface Stock {
 export interface StockWithQuote extends Stock {
   quote?: StockQuote
 }
+
+export type MarketState = 'PRE' | 'PREPRE' | 'REGULAR' | 'POST' | 'POSTPOST' | 'CLOSED'
+
+export interface ExtendedHoursQuote {
+  symbol: string
+  marketState: MarketState
+  preMarketPrice?: number
+  preMarketChange?: number
+  preMarketChangePercent?: number
+  preMarketTime?: number
+  postMarketPrice?: number
+  postMarketChange?: number
+  postMarketChangePercent?: number
+  postMarketTime?: number
+}

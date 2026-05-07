@@ -2,13 +2,16 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { ArrowLeft, TrendingUp, TrendingDown, ExternalLink } from 'lucide-react'
 import { useCompanyNews } from '../hooks/useCompanyNews'
 import { useStockQuote } from '../hooks/useStockQuote'
+import { useExtendedHours } from '../hooks/useExtendedHours'
 import { NewsFeed } from '../components/news/NewsFeed'
+import { ExtendedHoursBox } from '../components/stocks/ExtendedHoursBox'
 import { STOCK_MAP } from '../constants/stocks'
 
 export function StockDetail() {
   const { symbol = '' } = useParams<{ symbol: string }>()
   const navigate = useNavigate()
   const { data: quote } = useStockQuote(symbol)
+  const { data: extHours } = useExtendedHours(symbol)
   const { data: news, isLoading, isFetching, error, refetch } = useCompanyNews(symbol)
 
   const stock = STOCK_MAP[symbol]
@@ -54,6 +57,12 @@ export function StockDetail() {
             </div>
           )}
         </div>
+
+        {extHours && (
+          <div style={{ width: '100%' }}>
+            <ExtendedHoursBox data={extHours} />
+          </div>
+        )}
 
         <div style={{ display: 'flex', gap: 8 }}>
           <a

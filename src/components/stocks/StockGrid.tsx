@@ -1,12 +1,13 @@
 import { STOCKS, SECTORS } from '../../constants/stocks'
 import { StockChip } from './StockChip'
-import type { StockQuote } from '../../types'
+import type { StockQuote, ExtendedHoursQuote } from '../../types'
 
 interface StockGridProps {
   quotes?: Record<string, StockQuote>
+  extHours?: Record<string, ExtendedHoursQuote>
 }
 
-export function StockGrid({ quotes }: StockGridProps) {
+export function StockGrid({ quotes, extHours }: StockGridProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       {SECTORS.map(sector => {
@@ -26,7 +27,7 @@ export function StockGrid({ quotes }: StockGridProps) {
               gap: 8,
             }}>
               {stocks.map(s => (
-                <StockChip key={s.symbol} stock={s} quote={quotes?.[s.symbol]} />
+                <StockChip key={s.symbol} stock={s} quote={quotes?.[s.symbol]} extHours={extHours?.[s.symbol]} />
               ))}
             </div>
           </div>

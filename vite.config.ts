@@ -4,6 +4,15 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  server: {
+    proxy: {
+      '/api/yahoo': {
+        target: 'https://query1.finance.yahoo.com',
+        changeOrigin: true,
+        rewrite: path => path.replace(/^\/api\/yahoo/, ''),
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -35,6 +44,14 @@ export default defineConfig({
             options: {
               cacheName: 'finnhub-api-cache',
               expiration: { maxEntries: 50, maxAgeSeconds: 300 },
+            },
+          },
+          {
+            urlPattern: /\/api\/yahoo\/.*/i,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'yahoo-api-cache',
+              expiration: { maxEntries: 50, maxAgeSeconds: 120 },
             },
           },
         ],
